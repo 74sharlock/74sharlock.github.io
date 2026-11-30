@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadCertificateFileName</key>
+      <string>locshare-ca.crt</string>
+      <key>PayloadContent</key>
+      <data>MIIBozCCAUmgAwIBAgIUDVb+8TlJIyJBYRWuYSzeOara+kIwCgYIKoZIzj0EAwIwLjEZMBcGA1UEAwwQTG9jU2hhcmUgSG9tZSBDQTERMA8GA1UECgwITG9jU2hhcmUwHhcNMjYxMTMwMDkzODIzWhcNMzYxMTI3MDkzODIzWjAuMRkwFwYDVQQDDBBMb2NTaGFyZSBIb21lIENBMREwDwYDVQQKDAhMb2NTaGFyZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABFYftfWucnHB2vEIAI89B9faetv+ciA2gtqvPNZxXbEb6l7uGuSPpcSKVwV/wfJ6GHv0gFKu5Wv02Z2+/0SPwsmjRTBDMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBRNLg8VnuzyOk2GRM/fFzDusS0cljAKBggqhkjOPQQDAgNIADBFAiEAuuuIZgeVQfyr81ctfN5rIgnpH+pQ6kmpJYW5G3nssOICIEflKqcElFVTgM5zbxFdVw2EuG1I08PkSrdrc8C44wj4</data>
+      <key>PayloadDescription</key>
+      <string>用于信任位置共享服务的自签证书</string>
+      <key>PayloadDisplayName</key>
+      <string>LocShare Home CA</string>
+      <key>PayloadIdentifier</key>
+      <string>club.sharlock.locshare.ca</string>
+      <key>PayloadType</key>
+      <string>com.apple.security.root</string>
+      <key>PayloadUUID</key>
+      <string>B6FCE397-1556-48A7-B7FA-A28554D92A1E</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key>
+  <string>位置共享根证书</string>
+  <key>PayloadIdentifier</key>
+  <string>club.sharlock.locshare.profile</string>
+  <key>PayloadOrganization</key>
+  <string>LocShare</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>6449FA90-C1A5-4909-94C2-068B81164113</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>
