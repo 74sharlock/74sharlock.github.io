@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 视口配置按 ?m=N 在解析阶段动态写进去：iOS 只在文档加载时读一次，运行时改不可靠 -->
+    <script>
+      (function () {
+        var variants = {
+          1: 'width=device-width, initial-scale=1.0, viewport-fit=cover',
+          2: 'width=device-width, viewport-fit=cover',
+          3: 'width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, viewport-fit=cover',
+          4: 'width=device-width, viewport-fit=cover, user-scalable=yes',
+          5: 'width=device-width',
+          6: 'width=device-width, initial-scale=1.0'
+        }
+        var m = (location.search.match(/[?&]m=(\d+)/) || [])[1] || '1'
+        var content = variants[m] || variants[1]
+        document.write('<meta name="viewport" content="' + content + '">')
+        window.__variant = { id: m, content: content }
+      })()
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="视口测试" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>视口测试</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        font: 14px/1.5 -apple-system, system-ui, sans-serif;
+        background: #fff;
+        color: #111;
+        display: flex;
+        flex-direction: column;
+      }
+      /* 顶部/底部各一条色带：能直观看出页面渲染区到哪儿为止 */
+      .edge-top { height: 8px; background: #e03131; flex: 0 0 auto; }
+      .edge-bottom { height: 8px; background: #1971c2; flex: 0 0 auto; }
+      .fill { flex: 1 1 auto; overflow: auto; padding: 12px; }
+      table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
+      td { padding: 3px 6px; border-bottom: 1px solid #eee; font-variant-numeric: tabular-nums; }
+      td:last-child { text-align: right; font-weight: 600; }
+      .big { font-size: 22px; font-weight: 700; }
+      .verdict { padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; font-weight: 600; }
+      .ok { background: #d3f9d8; color: #2b8a3e; }
+      .bad { background: #ffe3e3; color: #c92a2a; }
+      a.btn {
+        display: block;
+        margin: 6px 0;
+        padding: 10px 12px;
+        color: #111;
+        text-decoration: none;
+        background: #f1f3f5;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+      }
+      a.btn.current { background: #1971c2; border-color: #1971c2; color: #fff; }
+      code { font-size: 11px; word-break: break-all; color: #495057; }
+    </style>
+  </head>
+  <body>
+    <div class="edge-top"></div>
+    <div class="fill">
+      <p class="big" id="summary">…</p>
+      <p id="verdict" class="verdict bad">读数中</p>
+
+      <table>
+        <tr><td>innerHeight</td><td id="v-inner">-</td></tr>
+        <tr><td>screen.height</td><td id="v-screen">-</td></tr>
+        <tr><td>visualViewport.height</td><td id="v-visual">-</td></tr>
+        <tr><td>docEl.clientHeight</td><td id="v-doc">-</td></tr>
+        <tr><td>safe-area-inset-bottom</td><td id="v-safe">-</td></tr>
+        <tr><td>devicePixelRatio</td><td id="v-dpr">-</td></tr>
+        <tr><td>standalone</td><td id="v-standalone">-</td></tr>
+      </table>
+
+      <p><code id="variant"></code></p>
+      <p>点下面每一项会重新加载页面并换一套 viewport 配置（iOS 只在加载时读一次）：</p>
+      <div id="list"></div>
+    </div>
+    <div class="edge-bottom"></div>
+
+    <script>
+      var variants = [
+        [1, 'cover + initial-scale=1'],
+        [2, 'cover（无 initial-scale）'],
+        [3, 'cover + 禁缩放（旧配置）'],
+        [4, 'cover + user-scalable=yes'],
+        [5, '无 cover'],
+        [6, '无 cover + initial-scale=1']
+      ]
+      var current = window.__variant.id
+
+      function readSafeBottom() {
+        var probe = document.createElement('div')
+        probe.style.cssText = 'position:absolute;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)'
+        document.body.appendChild(probe)
+        var v = getComputedStyle(probe).paddingBottom
+        probe.remove()
+        return v
+      }
+
+      function render() {
+        var screenH = window.screen ? window.screen.height : 0
+        var inner = window.innerHeight
+        document.getElementById('v-inner').textContent = inner
+        document.getElementById('v-screen').textContent = screenH
+        document.getElementById('v-visual').textContent = Math.round(window.visualViewport ? window.visualViewport.height : 0)
+        document.getElementById('v-doc').textContent = document.documentElement.clientHeight
+        document.getElementById('v-safe').textContent = readSafeBottom()
+        document.getElementById('v-dpr').textContent = window.devicePixelRatio
+        document.getElementById('v-standalone').textContent =
+          String(window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches)
+        document.getElementById('variant').textContent = '当前配置：' + window.__variant.content
+
+        var gap = screenH - inner
+        var verdict = document.getElementById('verdict')
+        document.getElementById('summary').textContent = '视口 ' + inner + ' / 屏幕 ' + screenH + '（差 ' + gap + '）'
+        if (gap <= 1) {
+          verdict.className = 'verdict ok'
+          verdict.textContent = '✓ 铺满整个屏幕（视口 = 屏幕）'
+        } else {
+          verdict.className = 'verdict bad'
+          verdict.textContent = '✗ 还差 ' + gap + 'px：底部那条看不到了'
+        }
+
+        var list = document.getElementById('list')
+        list.innerHTML = ''
+        variants.forEach(function (item) {
+          var a = document.createElement('a')
+          a.className = 'btn' + (String(item[0]) === String(current) ? ' current' : '')
+          a.href = './viewport-test.html?m=' + item[0]
+          a.textContent = item[0] + '. ' + item[1]
+          list.appendChild(a)
+        })
+      }
+
+      render()
+      window.addEventListener('resize', render)
+    </script>
+  </body>
+</html>
