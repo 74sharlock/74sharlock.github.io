@@ -2,10 +2,12 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <!-- viewport-fit=cover 让页面延伸到刘海屏边缘，再用 env(safe-area-inset-*) 留出安全区。
-         这里不再写 maximum-scale / user-scalable：输入框字号已统一到 16px（iOS 聚焦放大的真正阈值），
-         而这两个缩放限制在部分 iOS 版本上会连带破坏独立模式的全屏视口。 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 实测：加 viewport-fit=cover 会让独立 PWA 的视口比屏幕矮一截（底部露出系统底色＝那条黑边），
+         不加 cover 时视口正好贴合屏幕。这里明确不写 cover，同时锁死缩放。 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <meta name="theme-color" content="#0f1216" />
     <meta name="description" content="在地图上定位、查看上海各区边界，并对照 WGS84 与 GCJ02 两套坐标" />
     <!-- iOS 添加到主屏幕后以独立窗口全屏运行，没有 Safari 地址栏 -->
@@ -20,8 +22,8 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%234da3ff'/><path d='M16 7v18M7 16h18' stroke='%230f1216' stroke-width='2'/></svg>"
     />
     <title>上海地图坐标调试台</title>
-    <script type="module" crossorigin src="./assets/index-bsGtailv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-hqKKoc4R.css">
+    <script type="module" crossorigin src="./assets/index-DBo-WUag.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXT18-Ct.css">
   </head>
   <body>
     <div id="app"></div>
