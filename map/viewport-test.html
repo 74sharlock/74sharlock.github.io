@@ -23,7 +23,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="视口测试" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- 故意不引用 ./manifest.webmanifest：那个 manifest 的 start_url 指向地图首页，
+         引用它会让「添加到主屏幕」创建的图标打开地图而不是本页。 -->
     <title>视口测试</title>
     <style>
       * { box-sizing: border-box; }
