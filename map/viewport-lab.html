@@ -22,15 +22,18 @@
         if (tokens.length) html += '<meta name="viewport" content="' + tokens.join(', ') + '">'
         html += '<meta name="apple-mobile-web-app-capable" content="yes">'
         html += '<meta name="mobile-web-app-capable" content="yes">'
-        var style = p.get('s')
-        if (has('s')) {
+        // 状态栏样式默认 black-translucent：不写这个 meta 时 iOS 会保留不透明状态栏，
+        // 页面整体下移，看起来就像"顶部留了黑边"，会被误当成 cover 导致的差异。
+        // 想测"完全不写"的情况，把下拉切到（无）即可。
+        var style = p.has('s') ? p.get('s') : 'black-translucent'
+        if (style !== 'none') {
           html += '<meta name="apple-mobile-web-app-status-bar-style" content="' + style + '">'
         }
         document.write(html)
 
         window.__config = {
           tokens: tokens.join(', ') || '(无 viewport meta)',
-          statusBar: has('s') ? style : '(未设置)',
+          statusBar: style === 'none' ? '(未设置)' : style,
           params: p
         }
       })()
@@ -181,9 +184,11 @@
         ['cover 全套', { w: 'device-width', i: '1.0', mx: '1.0', u: 'no', f: 'cover', s: 'black-translucent' }],
         ['cover + 不禁缩放', { w: 'device-width', i: '1.0', f: 'cover', s: 'black-translucent' }],
         ['contain', { w: 'device-width', i: '1.0', mx: '1.0', u: 'no', f: 'contain', s: 'black-translucent' }],
+        ['cover + 状态栏无', { w: 'device-width', i: '1.0', mx: '1.0', u: 'no', f: 'cover', s: 'none' }],
         ['只 width', { w: 'device-width', s: 'black-translucent' }],
         ['width + 状态栏 default', { w: 'device-width', i: '1.0', s: 'default' }],
-        ['全无', {}]
+        ['width + 状态栏 black', { w: 'device-width', i: '1.0', s: 'black' }],
+        ['全无', { s: 'none' }]
       ]
 
       function readSafe(edge) {
@@ -216,8 +221,12 @@
         var bottomY = Math.round(blueBar.getBoundingClientRect().bottom)
         document.getElementById('v-bars').textContent = topY + ' / ' + bottomY + '（视口 ' + inner + '）'
 
+        // 直接读 DOM 里真实存在的 meta，避免"参数写了但没生效"这类误判
+        var viewportMeta = document.querySelector('meta[name="viewport"]')
+        var statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
         document.getElementById('config').textContent =
-          'viewport: ' + window.__config.tokens + ' ｜ 状态栏: ' + window.__config.statusBar
+          'DOM viewport: ' + (viewportMeta ? viewportMeta.getAttribute('content') : '(无)') +
+          ' ｜ DOM 状态栏: ' + (statusMeta ? statusMeta.getAttribute('content') : '(无)')
 
         var gap = screenH - inner
         var summary = document.getElementById('summary')
