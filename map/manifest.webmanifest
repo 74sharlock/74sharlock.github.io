@@ -1,7 +1,7 @@
 {
-  "name": "上海地图坐标调试台",
-  "short_name": "地图调试台",
-  "description": "在地图上定位、查看上海各区边界，并对照 WGS84 与 GCJ02 两套坐标",
+  "name": "宝宝地图",
+  "short_name": "宝宝地图",
+  "description": "在地图上定位、看身边的位置与收藏点，支持两人位置共享",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

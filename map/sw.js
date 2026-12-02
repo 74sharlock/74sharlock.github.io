@@ -8,7 +8,7 @@
 //
 // 版本号写死在这里：每次发版改了缓存名单就换一个，旧缓存在 activate 时清掉。
 
-const CACHE_NAME = 'map-shell-v1'
+const CACHE_NAME = 'map-shell-v2'
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest']
 
 self.addEventListener('install', (event) => {
